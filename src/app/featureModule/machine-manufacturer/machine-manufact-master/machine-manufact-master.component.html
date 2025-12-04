@@ -1,0 +1,23 @@
+<div class="container mt-4">
+    <h2>Manufacturer Master</h2>
+    <button class="btn btn-primary mb-3" (click)="add_data()">Add Manufacturer</button>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th *ngFor="let head of headings">{{head}}</th>
+            </tr>
+        </thead>
+
+        <tbody class="table-stripped">
+            <tr *ngFor="let m of manufacturers">
+                <td>{{ m.id }}</td>
+                <td>{{ m.name }}</td>
+                <td>
+                    <button class="btn btn-sm btn-warning me-1" (click)="edit_data(m.id)">Edit</button>
+                    <button class="btn btn-sm btn-danger" (click)="delete_data(m.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

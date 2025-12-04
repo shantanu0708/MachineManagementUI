@@ -1,0 +1,28 @@
+<div class="container mt-4">
+    <h3>Component Master</h3>
+
+    <button class="btn btn-primary mb-3" (click)="add_data()">Add Component</button>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th *ngFor="let head of headings">{{head}}</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let c of component">
+                <td>{{ c.id }}</td>
+                <td>{{ c.componentName }}</td>
+                <td>{{ c.partNo }}</td>
+                <td>{{ c.ecn }}</td>
+                <td>{{ c.customer?.name }}</td>
+
+                <td>
+                    <button class="btn btn-sm btn-warning me-2" (click)="edit_data(c.id)">Edit</button>
+                    <button class="btn btn-sm btn-danger" (click)="delete_data(c.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

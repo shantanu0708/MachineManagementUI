@@ -1,0 +1,71 @@
+<div class="container mt-3">
+    <h3>{{ id ? "Edit Operation" : "Add Operation" }}</h3>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="mt-3">
+
+        <div class="mb-3">
+            <label class="form-label">Component</label>
+            <select class="form-select" formControlName="componentId">
+                <option *ngFor="let c of components" [value]="c.id">
+                    {{ c.componentName }}
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Machine</label>
+            <select class="form-select" formControlName="machineId">
+                <option *ngFor="let m of machines" [value]="m.id">
+                    {{ m.machineName }}
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Operation Code</label>
+            <input type="text" class="form-control" formControlName="operationCode">
+            <div class="text-danger" *ngIf="form.get('operationCode')?.touched && form.get('operationCode')?.invalid">
+                Operation Code is required.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Operation Name</label>
+            <input type="text" class="form-control" formControlName="operationName">
+            <div class="text-danger" *ngIf="form.get('operationName')?.touched && form.get('operationName')?.invalid">
+                Operation Name is required.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" formControlName="operationDescription"></textarea>
+            <div class="text-danger" *ngIf="form.get('operationDescription')?.touched && form.get('operationDescription')?.invalid">
+                Operation Description is required.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Operation Type</label>
+            <select class="form-select" formControlName="operationType">
+                <option [value]="1">Turning</option>
+                <option [value]="2">Milling</option>
+                <option [value]="3">Drilling</option>
+                <option [value]="4">Chamfering</option>
+                <option [value]="5">Tapping</option>
+                <option [value]="6">Threading</option>
+                <option [value]="7">Boring</option>
+                <option [value]="8">Knurling</option>
+                <option [value]="9">Honing</option>
+                <option [value]="10">Buffing</option>
+            </select>
+            <div class="text-danger" *ngIf="form.get('operationType')?.touched && form.get('operationType')?.invalid">
+                Operation Type is required.
+            </div>
+        </div>
+
+        <button class="btn btn-success me-2" type="submit">Save</button>
+        <button class="btn btn-secondary" routerLink="/componentoperation">Cancel</button>
+
+    </form>
+</div>

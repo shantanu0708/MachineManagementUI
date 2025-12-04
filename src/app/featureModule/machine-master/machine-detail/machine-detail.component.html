@@ -1,0 +1,80 @@
+<div class="container mt-4">
+    <h2>{{ id ? 'Edit Machine' : 'Add Machine' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+
+        <div class="col-md-6">
+            <label>Machine Name</label>
+            <input class="form-control" formControlName="machineName">
+            <div class="text-danger" *ngIf="form.get('machineName')?.touched && form.get('machineName')?.invalid">
+                Machine Name is required.
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label>Serial Number</label>
+            <input class="form-control" formControlName="machineSerialNumber">
+            <div class="text-danger" *ngIf="form.get('machineSerialNumber')?.touched && form.get('machineSerialNumber')?.invalid">
+                Serial Number is required.
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label>Manufacturer</label>
+            <select class="form-control" formControlName="machineManufacturerId">
+                <option value="">Select</option>
+                <option *ngFor="let m of manufacturers" [value]="m.id">{{ m.name }}</option>
+            </select>
+            <div class="text-danger" *ngIf="form.get('machineManufacturerId')?.touched && form.get('machineManufacturerId')?.invalid">
+                Manufacturer is required.
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label>Machine Model</label>
+            <input class="form-control" formControlName="machineModel">
+            <div class="text-danger" *ngIf="form.get('machineModel')?.touched && form.get('machineModel')?.invalid">
+                Machine Model is required.
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label>Year of manufacture</label>
+            <input type="number" class="form-control" formControlName="yearOfManufacture">
+            <div class="text-danger" *ngIf="form.get('yearOfManufacture')?.touched && form.get('yearOfManufacture')?.invalid">
+                Year of Manufacture is required.
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label>Machine Type</label>
+            <select class="form-control" formControlName="typeOfMachine">
+                <option value="1">CNC Turning Center</option>
+                <option value="2">VMC</option>
+                <option value="3">HMC</option>
+                <option value="4">HBM</option>
+                <option value="5">VTL</option>
+                <option value="6">5 Axis Machining Center</option>
+            </select>
+            <div class="text-danger" *ngIf="form.get('typeOfMachine')?.touched && form.get('typeOfMachine')?.invalid">
+                Machine Type is required.
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label>Location</label>
+            <select class="form-control" formControlName="locationId">
+                <option value="">Select</option>
+                <option *ngFor="let l of locations" [value]="l.id">{{ l.name }}</option>
+            </select>
+            <div class="text-danger" *ngIf="form.get('locationId')?.touched && form.get('locationId')?.invalid">
+                Location is required.
+            </div>
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-success" type="submit">Save</button>
+            <button class="btn btn-secondary ms-2" routerLink="/machine">Cancel</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,44 @@
+<div class="container mt-3">
+    <h3>{{ id ? 'Edit Component' : 'Add Component' }}</h3>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="mt-3">
+
+        <div class="mb-2">
+            <label>Customer</label>
+            <select formControlName="customerId" class="form-select">
+                <option value="">Select Customer</option>
+                <option *ngFor="let c of customers" [value]="c.id">
+                    {{ c.name }}
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-2">
+            <label>Component Name</label>
+            <input type="text" formControlName="componentName" class="form-control">
+            <div class="text-danger" *ngIf="form.get('componentName')?.touched && form.get('componentName')?.invalid">
+               Component Name is required.
+            </div>
+        </div>
+
+        <div class="mb-2">
+            <label>Part Number</label>
+            <input type="number" formControlName="partNo" class="form-control">
+            <div class="text-danger" *ngIf="form.get('partNo')?.touched && form.get('partNo')?.invalid">
+                Part number is required.
+            </div>
+        </div>
+
+        <div class="mb-2">
+            <label>ECN</label>
+            <input type="number" formControlName="ecn" class="form-control">
+            <div class="text-danger" *ngIf="form.get('ecn')?.touched && form.get('ecn')?.invalid">
+                ECN is required.
+            </div>
+        </div>
+
+        <button class="btn btn-success" type="submit">Save</button>
+        <button class="btn btn-secondary" routerLink="/component">Cancel</button>
+
+    </form>
+</div>

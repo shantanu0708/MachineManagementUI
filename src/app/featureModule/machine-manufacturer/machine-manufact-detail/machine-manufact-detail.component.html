@@ -1,0 +1,18 @@
+<div class="container mt-4">
+    <h2>Add Manufacturer</h2>
+    
+    <form [formGroup]="form" (ngSubmit)="save()">
+    
+        <div class="form-group">
+            <label for="mname">Manufacturer Name</label>
+            <input class="form-control" name="mname" formControlName="name">
+            <small *ngIf="form.get('name')?.touched && form.get('name')?.invalid"
+                class="text-danger">
+                Manufacturer Name is required
+            </small>
+        </div>
+        <button class="btn btn-success mt-2">Save</button>
+        <button class="btn btn-secondary ms-2" routerLink="/machine-manufacturer">Cancel</button>
+    </form>
+
+</div>

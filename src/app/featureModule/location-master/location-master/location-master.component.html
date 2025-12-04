@@ -1,0 +1,28 @@
+<div class="container mt-4">
+    <h2>Location Master</h2>
+
+    <button class="btn btn-primary mb-3" (click)="add_data()">Add Location</button>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th *ngFor="let head of headings">{{head}}</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let loc of locations">
+                <td>{{ loc.id }}</td>
+                <td>{{ loc.name }}</td>
+                <td>{{ loc.Latitude }}</td>
+                <td>{{ loc.Longitude }}</td>
+
+                <td>
+                    <button class="btn btn-warning btn-sm me-2" (click)="edit_data(loc.id)">Edit</button>
+
+                    <button class="btn btn-danger btn-sm" (click)="delete_data(loc.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

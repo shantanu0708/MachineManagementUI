@@ -1,0 +1,31 @@
+<div class="container mt-4">
+    <h3>Component Operation Master</h3>
+
+    <button class="btn btn-primary mb-3" (click)="add_data()">Add Operation</button>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th *ngFor="let head of headings">{{head}}</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let op of operations">
+                <td>{{ op.id }}</td>
+                <td>{{ op.operationCode }}</td>
+                <td>{{ op.operationName }}</td>
+                <td>{{ op.operationDescription }}</td>
+                <td>{{ op.operationType }}</td>
+
+                <td>{{ op.component?.componentName }}</td>
+                <td>{{ op.machine?.machineName }}</td>
+
+                <td>
+                    <button class="btn btn-sm btn-warning me-2" (click)="edit_data(op.id)">Edit</button>
+                    <button class="btn btn-sm btn-danger" (click)="delete_data(op.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
