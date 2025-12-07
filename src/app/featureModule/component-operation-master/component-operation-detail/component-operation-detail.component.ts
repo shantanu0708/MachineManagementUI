@@ -31,18 +31,19 @@ export class ComponentOperationDetailComponent {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.form = this.fb.group({
-      componentId: [],
-      machineId: [],
+      componentId: [null, [Validators.required]],
+      machineId: [null, [Validators.required]],
       operationCode: ['', [Validators.required]],
       operationName: ['', [Validators.required]],
       operationDescription: ['', [Validators.required]],
-      operationType: [, [Validators.required]]
+      operationType: [null, [Validators.required]]
     });
 
     this.loadDropdowns();
 
     if (this.id) {
       this.service.getById(this.id).subscribe((data: any) => {
+        data.operationType = Number(data.operationType);
         this.form.patchValue(data);
       });
     }
@@ -54,12 +55,22 @@ export class ComponentOperationDetailComponent {
   }
 
   save() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const payload = {
+      ...this.form.value,
+      operationType: Number(this.form.value.operationType)
+    };
+
     if (this.id) {
-      this.service.update(this.id, this.form.value).subscribe(() => {
+      this.service.update(this.id, payload).subscribe(() => {
         this.router.navigate(['/componentoperation']);
       });
     } else {
-      this.service.create(this.form.value).subscribe(() => {
+      this.service.create(payload).subscribe(() => {
         this.router.navigate(['/componentoperation']);
       });
     }

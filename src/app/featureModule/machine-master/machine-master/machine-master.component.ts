@@ -3,15 +3,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Machine } from 'src/app/sharedModule/Interfaces/machine.interface';
 import { MachineService } from 'src/app/sharedModule/services/machine.service';
 
+
 @Component({
   selector: 'app-machine-master',
   templateUrl: './machine-master.component.html',
   styleUrls: ['./machine-master.component.css']
 })
 export class MachineMasterComponent implements OnInit {
-  
+
   machines: Machine[] = [];
-  headings : any[] = ["Id", "Name", "Serial Number", "Manufacturer", "Model", "Year of Manufacture", "Type of Machine", "Location", "Action"];
+  headings: any[] = ["Id", "Name", "Serial Number", "Manufacturer", "Model", "Year of Manufacture", "Type of Machine", "Location", "Action"];
 
   constructor(
     private mservice: MachineService,
@@ -24,8 +25,9 @@ export class MachineMasterComponent implements OnInit {
   }
 
   loadMachines() {
-    this.mservice.getAll().subscribe((res : any) => {
+    this.mservice.getAll().subscribe((res: any) => {
       this.machines = res;
+      console.log(res);
     });
   }
 

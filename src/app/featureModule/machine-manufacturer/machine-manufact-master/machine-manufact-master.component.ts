@@ -13,9 +13,9 @@ export class MachineManufactMasterComponent implements OnInit {
   headings: any[] = ["Id", "Manufacturer Name", "Action"];
 
   constructor(
-      private mservice: ManufacturerService,
-      private router: Router,
-      private route: ActivatedRoute
+    private mservice: ManufacturerService,
+    private router: Router,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
@@ -23,8 +23,9 @@ export class MachineManufactMasterComponent implements OnInit {
   }
 
   loadManufacturers() {
-    this.mservice.getAll().subscribe((res:any) =>{
+    this.mservice.getAll().subscribe((res: any) => {
       this.manufacturers = res;
+      console.log(res);
     })
   }
 

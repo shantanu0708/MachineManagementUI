@@ -5,13 +5,12 @@ export interface ComponentOperation {
     id: number;
     componentId: number;
     machineId: number;
-
     operationCode: string;
     operationName: string;
     operationDescription: string;
-
-    operationType: number;    
+    operationType: number;
 
     component?: Component;
-    machine?: Machine; 
+    machine?: Machine;
+
 }

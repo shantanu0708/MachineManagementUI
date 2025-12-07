@@ -2,10 +2,10 @@
     <h2>Machine Master</h2>
     <button class="btn btn-primary mb-3" (click)="add_data()">Add Machine</button>
 
-    <table class="table table-bordered table-hover">
+    <table class="table table-bordered table-striped">
         <thead class="table-dark">
             <tr>
-               <th *ngFor="let head of headings">{{head}}</th>
+                <th *ngFor="let head of headings">{{head}}</th>
             </tr>
         </thead>
 
@@ -14,11 +14,11 @@
                 <td>{{ m.id }}</td>
                 <td>{{ m.machineName }}</td>
                 <td>{{ m.machineSerialNumber }}</td>
-                <td>{{ m.machineManufacturerId }}</td>
+                <td>{{ m.manufacturer?.name }}</td>
                 <td>{{ m.machineModel }}</td>
                 <td>{{ m.yearOfManufacture }}</td>
                 <td>{{ m.typeOfMachine }}</td>
-                <td>{{ m.locationId }}</td>
+                <td>{{ m.location?.name }}</td>
                 <td>
                     <button class="btn btn-sm btn-warning me-1" (click)="edit_data(m.id)">Edit</button>
                     <button class="btn btn-sm btn-danger" (click)="delete_data(m.id)">Delete</button>

@@ -23,8 +23,9 @@ export class ComponentOperationMasterComponent implements OnInit {
   }
 
   loadcomponentOperations() {
-    this.service.getAll().subscribe((res: any) => {
+    this.service.getAll().subscribe((res: any[]) => {
       this.operations = res;
+      console.log(res);
     });
   }
 

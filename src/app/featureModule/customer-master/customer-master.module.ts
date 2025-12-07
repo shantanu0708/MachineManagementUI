@@ -3,12 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { CustomerMasterComponent } from './customer-master/customer-master.component';
 import { CustomerDetailComponent } from './customer-detail/customer-detail.component';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 
 const routes: Routes = [
-    {path: '', component: CustomerMasterComponent},
-    {path: 'detail', component: CustomerDetailComponent},
-    {path: 'detail/:id', component: CustomerDetailComponent }
+  { path: '', component: CustomerMasterComponent },
+  { path: 'detail', component: CustomerDetailComponent },
+  { path: 'detail/:id', component: CustomerDetailComponent }
 ]
 
 @NgModule({
@@ -18,7 +18,7 @@ const routes: Routes = [
   ],
   imports: [
     CommonModule,
-    FormsModule,
+    ReactiveFormsModule,
     RouterModule.forChild(routes)
   ]
 })

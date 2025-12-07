@@ -4,21 +4,27 @@
     <form [formGroup]="form" (ngSubmit)="save()" class="mt-3">
 
         <div class="mb-3">
-            <label class="form-label">Component</label>
+            <label class="form-label">Component Name:</label>
             <select class="form-select" formControlName="componentId">
                 <option *ngFor="let c of components" [value]="c.id">
                     {{ c.componentName }}
                 </option>
             </select>
+            <div class="text-danger" *ngIf="form.get('componentId')?.touched && form.get('componentId')?.invalid">
+                Component Name is required.
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Machine</label>
+            <label class="form-label">Machine Name:</label>
             <select class="form-select" formControlName="machineId">
                 <option *ngFor="let m of machines" [value]="m.id">
                     {{ m.machineName }}
                 </option>
             </select>
+            <div class="text-danger" *ngIf="form.get('machineId')?.touched && form.get('machineId')?.invalid">
+                Machine Name is required.
+            </div>
         </div>
 
         <div class="mb-3">

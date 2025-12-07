@@ -26,8 +26,8 @@ export class LocationDetailComponent {
 
     this.form = this.fb.group({
       name: ['', Validators.required],
-      Latitude: ['', Validators.required],
-      Longitude: ['', Validators.required]
+      latitude: [null, Validators.required],
+      longitude: [null, Validators.required]
     });
 
     if (this.isEdit) {
@@ -37,7 +37,11 @@ export class LocationDetailComponent {
 
   loadData() {
     this.locationService.getById(this.id).subscribe(res => {
-      this.form.patchValue(res);
+      this.form.patchValue({
+        name: res.name,
+        latitude: res.latitude,
+        longitude: res.longitude
+      });
     });
   }
 
@@ -47,12 +51,19 @@ export class LocationDetailComponent {
       return;
     }
 
+    const payload = {
+      id : this.id || 0,
+      name: this.form.value.name,
+      latitude: Number(this.form.value.latitude),
+      longitude: Number(this.form.value.longitude)
+    };
+
     if (this.isEdit) {
-      this.locationService.update(this.id, this.form.value).subscribe(() => {
+      this.locationService.update(this.id, payload).subscribe(() => {
         this.router.navigate(['/location']);
       });
     } else {
-      this.locationService.create(this.form.value).subscribe(() => {
+      this.locationService.create(payload).subscribe(() => {
         this.router.navigate(['/location']);
       });
     }

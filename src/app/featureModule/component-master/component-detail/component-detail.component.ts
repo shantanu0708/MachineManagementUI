@@ -28,7 +28,7 @@ export class ComponentDetailComponent {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.form = this.fb.group({
-      customerId: [],
+      customerId: [null, Validators.required],
       componentName: ['', [Validators.required]],
       partNo: ['', [Validators.required]],
       ecn: ['', [Validators.required]]
@@ -46,13 +46,25 @@ export class ComponentDetailComponent {
   }
 
   save() {
-    if (this.id) {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
 
-      this.service.update(this.id, this.form.value).subscribe(() => {
+    const payload = {
+      id : this.id || 0,
+      customerId: Number(this.form.value.customerId),
+      componentName: this.form.value.componentName,
+      partNo: this.form.value.partNo?.toString(),
+      ecn: this.form.value.ecn?.toString()
+    };
+
+    if (this.id) {
+      this.service.update(this.id, payload).subscribe(() => {
         this.router.navigate(['/component']);
       });
     } else {
-      this.service.create(this.form.value).subscribe(() => {
+      this.service.create(payload).subscribe(() => {
         this.router.navigate(['/component']);
       });
     }

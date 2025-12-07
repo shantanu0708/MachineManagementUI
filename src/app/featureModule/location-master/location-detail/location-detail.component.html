@@ -13,16 +13,16 @@
 
         <div class="mb-3">
             <label class="form-label">Latitude</label>
-            <input type="number" class="form-control" formControlName="Latitude">
-            <div class="text-danger" *ngIf="form.get('Latitude')?.touched && form.get('Latitude')?.invalid">
+            <input type="number" class="form-control" formControlName="latitude">
+            <div class="text-danger" *ngIf="form.get('latitude')?.touched && form.get('latitude')?.invalid">
                 Latitude is required.
             </div>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Longitude</label>
-            <input type="number" class="form-control" formControlName="Longitude">
-            <div class="text-danger" *ngIf="form.get('Longitude')?.touched && form.get('Longitude')?.invalid">
+            <input type="number" class="form-control" formControlName="longitude">
+            <div class="text-danger" *ngIf="form.get('longitude')?.touched && form.get('longitude')?.invalid">
                 Longitude is required.
             </div>
         </div>
